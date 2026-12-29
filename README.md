@@ -13,6 +13,8 @@ SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
 SUPABASE_SERVER_KEY=sb_secret_YOUR_KEY
 ```
 
+For Streamlit Community Cloud, add `SUPABASE_URL` and `SUPABASE_SERVER_KEY` (or `SUPABASE_SECRET_KEY`) under the app's **Settings → Secrets**. The app reads those keys from `st.secrets` as well as from server environment variables and `.env`.
+
 `SUPABASE_KEY` 是現有測試頁面和 CLI 的設定。Streamlit 使用獨立的 `SUPABASE_SERVER_KEY`，只在伺服器端讀取。請將 Secret key 存放在本機 `.env` 或部署環境的機密設定，避免提交到版本控制。此展示 app 可向每位能開啟頁面的訪客回傳匹配的客服問答。若內容僅供內部使用，請將頁面置於有存取控制的環境。[Supabase API 金鑰說明](https://supabase.com/docs/guides/getting-started/api-keys)
 
 ## 2. 安裝並啟動

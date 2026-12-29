@@ -67,13 +67,24 @@ PAGE_STYLE = """
 def read_settings() -> tuple[str, str]:
     # 每次重新執行時讀取 .env，部署也可直接使用伺服器環境變數。
     settings = dotenv_values(Path(__file__).with_name(".env"), encoding="utf-8-sig")
+    try:
+        secrets = st.secrets
+    except Exception:
+        secrets = {}
     return (
-        (os.getenv("SUPABASE_URL") or settings.get("SUPABASE_URL") or "").strip(),
+        (
+            os.getenv("SUPABASE_URL")
+            or settings.get("SUPABASE_URL")
+            or secrets.get("SUPABASE_URL")
+            or ""
+        ).strip(),
         (
             os.getenv("SUPABASE_SERVER_KEY")
             or os.getenv("SUPABASE_SECRET_KEY")
             or settings.get("SUPABASE_SERVER_KEY")
             or settings.get("SUPABASE_SECRET_KEY")
+            or secrets.get("SUPABASE_SERVER_KEY")
+            or secrets.get("SUPABASE_SECRET_KEY")
             or ""
         ).strip(),
     )
