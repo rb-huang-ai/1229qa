@@ -19,47 +19,57 @@ MAX_QUESTION_LENGTH = 500
 PAGE_STYLE = """
 <style>
 .stApp {
-    background: radial-gradient(ellipse at top right, #163d39 0%, #132431 37%, #101922 80%);
-    color-scheme: dark;
+    background: linear-gradient(135deg, #eef5ef 0%, #f7f5ee 52%, #eaf1ed 100%);
+    color: #17231d;
+    color-scheme: light;
 }
-.stApp header[data-testid="stHeader"] { background: transparent; }
+[data-testid="stAppViewContainer"] { background: transparent; }
+.stApp header[data-testid="stHeader"] { background: rgba(247, 249, 246, .88); }
 [data-testid="stAppViewContainer"] .block-container {
     max-width: 56rem; padding-top: clamp(2.6rem, 8vw, 5.2rem); padding-bottom: 2.5rem;
 }
+.stApp p, .stApp label, [data-testid="stText"] { color: #17231d; }
 .qa-hero {
     margin-bottom: 1.45rem; padding: clamp(1.35rem, 4vw, 2.35rem);
-    background: linear-gradient(110deg, #162c38 20%, #1d4946 100%);
-    border: 1px solid #538879; border-radius: 1.5rem;
-    box-shadow: 0 18px 45px #080f1760; color: #eefaf5;
+    background: linear-gradient(110deg, #153e32 10%, #21664d 100%);
+    border: 1px solid #2e7257; border-radius: 1.5rem;
+    box-shadow: 0 14px 34px #173b291a; color: #ffffff;
 }
 .qa-hero h1 { color: inherit; font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.2; padding: 0; }
-.qa-hero p { color: #d2e8e1; font-size: 1rem; margin: .85rem 0 0; }
+.qa-hero p { color: #e7f3eb; font-size: 1rem; line-height: 1.65; margin: .85rem 0 0; }
 [data-testid="stChatMessage"] {
-    width: fit-content; max-width: 90%; background: #1e343f; color: #f0f7f9;
-    border: 1px solid #42606e; border-radius: 1.05rem 1.05rem 1.05rem .35rem;
+    width: fit-content; max-width: 90%; background: #ffffff; color: #17231d;
+    border: 1px solid #c8d5cc; border-radius: 1.05rem 1.05rem 1.05rem .35rem;
+    box-shadow: 0 5px 16px #193b2a0d;
 }
 [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
     align-self: flex-end; margin-left: auto; flex-direction: row-reverse;
-    background: #21574f; border-color: #4d9180; border-radius: 1.05rem 1.05rem .35rem 1.05rem;
+    background: #e5f1e8; border-color: #a9c3af; border-radius: 1.05rem 1.05rem .35rem 1.05rem;
 }
 [data-testid="stChatMessage"] [data-testid="stText"] {
-    color: #f0f7f9; overflow-wrap: anywhere; white-space: pre-wrap;
+    color: #17231d; line-height: 1.7; overflow-wrap: anywhere; white-space: pre-wrap;
 }
 [data-testid="stForm"] {
-    background: #182b37; border: 1px solid #42606e; padding: 1.15rem; border-radius: 1rem;
+    background: #ffffff; border: 1px solid #c8d5cc; padding: 1.15rem; border-radius: 1rem;
+    box-shadow: 0 8px 24px #193b2a0d;
 }
-[data-testid="stForm"] label p { color: #f0f7f9; }
-[data-testid="stForm"] textarea { background: #10202b; color: #f0f7f9; }
-[data-testid="stForm"] textarea::placeholder { color: #a8becb; }
+[data-testid="stForm"] label p { color: #17231d; font-weight: 650; }
+[data-testid="stForm"] textarea {
+    background: #ffffff; color: #17231d; border: 1px solid #879b8d; border-radius: .7rem;
+}
+[data-testid="stForm"] textarea::placeholder { color: #52645a; opacity: 1; }
+[data-testid="stForm"] textarea:focus { border-color: #176246; box-shadow: 0 0 0 .16rem #1762462b; }
 [data-testid="stFormSubmitButton"] button {
-    color: #102e29; background: #a0e2ca; border-color: #a0e2ca; font-weight: 700;
+    color: #ffffff; background: #176246; border-color: #176246; font-weight: 700;
+    border-radius: .7rem; min-height: 2.8rem;
 }
-[data-testid="stFormSubmitButton"] button:hover { color: #102e29; background: #b8f3de; }
+[data-testid="stFormSubmitButton"] button:hover { color: #ffffff; background: #124f39; border-color: #124f39; }
+[data-testid="stFormSubmitButton"] button:focus-visible { outline: 3px solid #82b69a; outline-offset: 2px; }
 .qa-reminder {
-    margin-top: 1rem; padding: .9rem 1.1rem; color: #c8dce4;
-    border-top: 1px solid #42606e; font-size: .9rem;
+    margin-top: 1rem; padding: .9rem 1.1rem; color: #35483b;
+    border-top: 1px solid #b8c9bd; font-size: .95rem; line-height: 1.6;
 }
-.qa-reminder strong { color: #edf8f7; }
+.qa-reminder strong { color: #17231d; }
 </style>
 """
 
